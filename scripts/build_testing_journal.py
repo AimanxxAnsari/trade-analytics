@@ -15,12 +15,16 @@ import json
 import sys
 from pathlib import Path
 
+import pandas as pd
+
 from trade_analytics.loaders import load_fills, reconstruct_trades
 from trade_analytics.schema import validate_trades
 
 # Selection: the account whose BTC/ETH perpetual fills reconstruct into the most
-# complete round trips with the fewest data gaps (see ADR-0004).
-ACCOUNT = "wallet-address-removed-sha256-236874c25447eef32690d8755d6ceacfd5c951d8cee99444bf0e9a610b631d96"
+# complete round trips with the fewest data gaps (see ADR-0004). Only a SHA-256 of its wallet
+# address is kept here: addresses are public on-chain but can identify a person, so the script
+# finds the matching account in the source file instead of naming it.
+ACCOUNT_SHA256 = "236874c25447eef32690d8755d6ceacfd5c951d8cee99444bf0e9a610b631d96"
 OUT_DIR = Path(__file__).resolve().parents[1] / "data" / "testing_journal"
 
 
@@ -32,9 +36,18 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+def find_account(src_path: Path) -> str:
+    """The source account whose wallet address hashes to ``ACCOUNT_SHA256``."""
+    accounts = pd.read_csv(src_path, usecols=["Account"])["Account"].unique()
+    match = [a for a in accounts if hashlib.sha256(str(a).encode()).hexdigest() == ACCOUNT_SHA256]
+    if len(match) != 1:
+        raise SystemExit(f"expected one account matching the stored hash, found {len(match)}")
+    return str(match[0])
+
+
 def main(src: str) -> None:
     src_path = Path(src)
-    fills = load_fills(src_path, account=ACCOUNT)
+    fills = load_fills(src_path, account=find_account(src_path))
     trades, diag = reconstruct_trades(fills)
     validate_trades(trades)
 
@@ -44,7 +57,7 @@ def main(src: str) -> None:
         "source": "Kaggle: 'Historical Trade Data' (pradeepjswl) — Hyperliquid fills",
         "license": "CC0 1.0 Universal (public domain)",
         "source_sha256": sha256(src_path),
-        "account": ACCOUNT,
+        "account_sha256": ACCOUNT_SHA256,
         "instruments": sorted(trades["instrument"].unique().tolist()),
         "period_utc": [str(trades["entry_time"].min()), str(trades["exit_time"].max())],
         "diagnostics": diag,

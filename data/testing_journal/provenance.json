@@ -2,7 +2,7 @@
   "source": "Kaggle: 'Historical Trade Data' (pradeepjswl) \u2014 Hyperliquid fills",
   "license": "CC0 1.0 Universal (public domain)",
   "source_sha256": "f02bcb03b6a99ba69d37b8d9db1edd998c6092369f676361b360d4a7601ed5a9",
-  "account": "wallet-address-removed-sha256-236874c25447eef32690d8755d6ceacfd5c951d8cee99444bf0e9a610b631d96",
+  "account_sha256": "236874c25447eef32690d8755d6ceacfd5c951d8cee99444bf0e9a610b631d96",
   "instruments": [
     "BTC",
     "ETH"

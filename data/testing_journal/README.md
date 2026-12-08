@@ -9,7 +9,7 @@ analysis pipeline.
 | Source | Kaggle, "Historical Trade Data" by pradeepjswl: fills from the Hyperliquid perpetual-futures exchange |
 | Source licence | CC0 1.0 Universal (public domain) |
 | Source file SHA-256 | recorded in `provenance.json` |
-| Account | one wallet address from the dataset (in `provenance.json`); selection rule in ADR-0004 |
+| Account | one wallet from the dataset, recorded only as a SHA-256 of its address (in `provenance.json`); selection rule in ADR-0004 |
 | Instruments | BTC and ETH perpetual futures |
 | Period (UTC) | 2024-03-13 to 2025-05-01 |
 | Built by | `scripts/build_testing_journal.py` |

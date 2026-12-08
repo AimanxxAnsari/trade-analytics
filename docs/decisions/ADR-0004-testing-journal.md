@@ -18,7 +18,7 @@ the messiness of real data (scale-ins, flips, gaps, fat tails).
 ## Decision
 Option 3, using the Kaggle dataset "Historical Trade Data" (Hyperliquid fills, **CC0 1.0**).
 The ~47 MB source file is not committed; the derived 422-trade journal and its provenance
-(source SHA-256, account, diagnostics) are.
+(source SHA-256, a SHA-256 of the account's wallet address, diagnostics) are.
 
 **Account selection rule** (decided before looking at performance): among the dataset's 32
 accounts, the one whose perpetual-futures fills reconstruct into the most round trips with the
