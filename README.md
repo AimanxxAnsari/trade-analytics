@@ -152,6 +152,12 @@ or synthetic data with a known true value). 55 tests.
   [README](data/testing_journal/README.md) and [ADR-0004](docs/decisions/ADR-0004-testing-journal.md).
 - **Personal journal**: never committed ([ADR-0001](docs/decisions/ADR-0001-private-trade-data.md)).
 
+## Licence
+
+The code is released under the [MIT licence](LICENSE). Data keep their own terms: the testing
+journal is derived from a dataset published under CC0 1.0 (see [Data](#data)), and your own
+journal stays yours.
+
 ## Use your own journal
 
 Any CSV journal can be checked, converted to the canonical schema and analysed:

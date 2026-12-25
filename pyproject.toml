@@ -3,6 +3,8 @@ name = "trade-analytics"
 version = "0.1.0"
 description = "Statistical analysis of a discretionary trading record: expectancy, inference, Bayesian skill assessment, Monte Carlo drawdown risk and position sizing."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = [
     "matplotlib>=3.11.2",
